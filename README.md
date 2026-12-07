@@ -1,4 +1,4 @@
-# Hackintosh: ASUS Vivobook 16X (M1603QA), Ryzen 7 5800HS, macOS Tahoe 26.7.3
+# Ryzentosh: ASUS Vivobook 16X (M1603QA), Ryzen 7 5800HS, macOS Tahoe 26.7.3
 
 macOS Tahoe boots with Metal acceleration on the AMD integrated GPU, but it is **not stable**: accelerated video, and sometimes the desktop itself, triggers GPU resets. Good for experimenting, not as a daily driver.
 
