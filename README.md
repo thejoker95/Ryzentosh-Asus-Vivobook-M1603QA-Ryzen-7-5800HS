@@ -1,5 +1,7 @@
 # Ryzentosh: ASUS Vivobook 16X (M1603QA), Ryzen 7 5800HS, macOS Tahoe 26.7.3
 
+**English** | [Español](README.es.md)
+
 macOS Tahoe boots with Metal acceleration on the AMD integrated GPU, but it is **not stable**: accelerated video, and sometimes the desktop itself, triggers GPU resets. Good for experimenting, not as a daily driver.
 
 Status checked on December 6, 2026, using data from the machine itself.
@@ -9,7 +11,7 @@ Status checked on December 6, 2026, using data from the machine itself.
 | Component | Details |
 |---|---|
 | Laptop | ASUS Vivobook 16X M1603QA |
-| BIOS | 308|
+| BIOS | 308 |
 | CPU | AMD Ryzen 7 5800HS, Zen 3 (Cezanne), 8 cores / 16 threads, 3.2 GHz base, 16 MB L3 |
 | GPU | Integrated Radeon `1002:1638`, 4 GB VRAM |
 | Display | Internal, 1920 × 1200, 60 Hz, AUO panel |
@@ -90,6 +92,7 @@ Confirmed in logs or tested by hand.
 |---|---|---|
 | macOS does not support AMD CPUs | 27 AMD Vanilla patches (24 enabled), core count = 8, `ProvideCurrentCpuInfo`, `DummyPowerManagement` | The kernel expects Intel and reads registers Ryzen lacks |
 | Core clocks out of sync | `ForgedInvariant` and the "non-monotonic time" patches (one specific to 26.4+) | Without a synced TSC you get stutter and panics |
+| The BIOS gave the iGPU only 496 MB of VRAM | Raised to 4 GB with Smokeless_UMAF. **It edits hidden BIOS settings, so use it at your own risk** | macOS needs more video memory than that default |
 | No driver for the Cezanne GPU | `NootedRed` | Adapts Apple's AMD drivers to Vega APUs |
 | Tahoe no longer ships AppleHDA | `SimpleHDA` + `AppleALC`, `layout-id` 56 | The first restores the driver; the second adapts it to the ALC256 |
 | Realtek Wi-Fi unsupported | `AirPort_RTW89`, `IOSkywalkFamily` and `IO80211FamilyLegacy`, with Apple's IOSkywalk blocked | The driver uses the older Wi-Fi stack, which macOS no longer includes |
@@ -182,3 +185,7 @@ These files are not included because they are Apple's or contain Apple code. **A
 | `SimpleHDA.kext` | `EFI/OC/Kexts` | [laobamac/SimpleHDA](https://github.com/laobamac/SimpleHDA/releases): RELEASE, 1.0.2 |
 
 Unzip the `.zip` files and copy each whole `.kext` without renaming it. `IO80211FamilyLegacy.kext` must keep its `PlugIns` folder.
+
+## Credits
+
+Acidanthera, ChefKiss (NootedRed, ForgedInvariant), AMD-OSX (patches by algrey, CaseySJ, Goldfish64, laobamac, Shaneee, Visual, XLNC and Zormeister), laobamac (SimpleHDA), trulyspinach (SMCAMDProcessor), Dhinak G (AMFIPass, USBToolBox), VoodooI2C and the authors of the Realtek drivers.
