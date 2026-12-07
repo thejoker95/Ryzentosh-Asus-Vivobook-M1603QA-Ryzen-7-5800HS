@@ -9,7 +9,7 @@ Status checked on December 6, 2026, using data from the machine itself.
 | Component | Details |
 |---|---|
 | Laptop | ASUS Vivobook 16X M1603QA |
-| BIOS | 308 (from a January 2025 Windows log; may have changed) |
+| BIOS | 308|
 | CPU | AMD Ryzen 7 5800HS, Zen 3 (Cezanne), 8 cores / 16 threads, 3.2 GHz base, 16 MB L3 |
 | GPU | Integrated Radeon `1002:1638`, 4 GB VRAM |
 | Display | Internal, 1920 × 1200, 60 Hz, AUO panel |
